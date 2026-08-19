@@ -1,18 +1,33 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { Stack, useRouter } from "expo-router";
+import { TouchableOpacity, View, Text, StyleSheet } from "react-native";
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+export default function RootLayout() {
+  const router = useRouter();
 
-SplashScreen.preventAutoHideAsync();
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <Stack
+      screenOptions={{
+        contentStyle: { backgroundColor: "transparent", paddingTop: 90 },
+        headerShown: true,
+        headerTitle: "MACRO CALCULATOR",
+        headerTitleAlign: "center",
+        headerTransparent: true,
+        headerShadowVisible: false,
+        headerTintColor: "#000000",
+        headerRight: () => (
+          <TouchableOpacity onPress={() => router.push("/profile")} style={{ marginRight: 12 }}>
+            <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: "#444", alignItems: "center", justifyContent: "center" }}>
+              <Text style={{ color: "#fff", fontWeight: "700" }}>U</Text>
+            </View>
+          </TouchableOpacity>
+        ),
+      }}
+    />
   );
 }
+
+const styles = StyleSheet.create({
+  background: {
+    flex: 1,
+  },
+});
