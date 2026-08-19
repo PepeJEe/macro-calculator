@@ -1,56 +1,286 @@
-# Welcome to your Expo app 👋
+# Macro Calculator
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A cross-platform **macro and calorie calculator** built with **React Native, Expo, and TypeScript**.
 
-## Get started
+The application allows users to create a basic nutrition profile using their weight, height, age, gender, activity level, and fitness goal. It then calculates an estimated daily calorie target based on **BMR, activity level, and the selected goal**. The project also includes a calorie-intake visualization and a camera-based food photo workflow.
 
-1. Install dependencies
+## ✨ Features
 
-   ```bash
-   npm install
-   ```
+* **Personal nutrition profile**
 
-2. Start the app
+  * Weight
+  * Height
+  * Age
+  * Gender
+  * Activity level
+  * Fitness goal
 
-   ```bash
-   npx expo start
-   ```
+* **Calorie target calculation**
 
-In the output, you'll find options to open the app in a
+  * Calculates BMR using the Mifflin–St Jeor equation
+  * Estimates TDEE using an activity multiplier
+  * Adjusts the target for:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+    * Cutting
+    * Maintaining weight
+    * Bulking
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+* **Calorie visualization (Not implemented yet)**
 
-## Get a fresh project
+  * Interactive calorie-intake line chart
+  * Animated and curved chart rendering
+  * Focusable data points
 
-When you're ready, run:
+* **Camera integration**
 
-```bash
-npm run reset-project
+  * Accesses the device camera using Expo Camera
+  * Supports front/back camera switching
+  * Captures food photos
+  * Uploads captured images to a backend endpoint
+
+* **Cross-platform development**
+
+  * Android
+  * iOS
+
+## 🛠️ Tech Stack
+
+| Technology                     | Purpose                                 |
+| ------------------------------ | --------------------------------------- |
+| **React Native**               | Cross-platform mobile UI                |
+| **Expo**                       | Development and native platform tooling |
+| **TypeScript**                 | Type-safe application development       |
+| **Expo Router**                | File-based application navigation       |
+| **React Native Gifted Charts** | Calorie data visualization              |
+| **Expo Camera**                | Camera access and image capture         |
+| **React Native Reanimated**    | Animations and UI interactions          |
+
+The project currently uses Expo 57, React Native 0.86, React 19, and TypeScript.
+
+## 📱 Application Structure
+
+The application is organized around several screens and modules:
+
+```text
+src/
+└── app/
+    ├── _layout.tsx
+    ├── index.tsx
+    ├── main.tsx
+    ├── profile.tsx
+    ├── photo.tsx
+    ├── calorieChart.tsx
+    └── calculateMacros.ts
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Profile
 
-### Other setup steps
+The profile screen collects the information required for the calorie calculation. Users can select their activity level and fitness goal and enter their physical information.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### Calorie Calculation
 
-## Learn more
+The calculation module uses the following general flow:
 
-To learn more about developing your project with Expo, look at the following resources:
+```text
+User Profile
+     │
+     ▼
+BMR Calculation
+     │
+     ▼
+Activity Multiplier
+     │
+     ▼
+TDEE
+     │
+     ▼
+Goal Adjustment
+     │
+     ▼
+Daily Calorie Target
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+The current activity multipliers are:
 
-## Join the community
+| Activity    | Multiplier |
+| ----------- | ---------: |
+| Low         |       1.20 |
+| Light       |      1.375 |
+| Moderate    |       1.55 |
+| Active      |      1.725 |
+| Very Active |       1.90 |
 
-Join our community of developers creating universal apps.
+The calorie target is then adjusted according to the selected goal:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+| Goal     | Adjustment |
+| -------- | ---------: |
+| Cut      |     × 0.85 |
+| Maintain |     × 1.00 |
+| Bulk     |     × 1.20 |
+
+These calculations are implemented in `calculateMacros.ts`.
+
+## 📊 Calorie Tracking
+
+The application includes a calorie-intake chart implemented with `react-native-gifted-charts`.
+
+The chart supports animated rendering, curved lines, and interactive data-point focus.
+
+This provides a foundation for displaying daily meal and calorie information in a more visual format.
+
+## 📷 Food Photo Workflow
+
+The camera screen uses Expo Camera to capture images directly from the device.
+
+The workflow is:
+
+```text
+Open Camera
+    │
+    ▼
+Grant Camera Permission
+    │
+    ▼
+Capture Food Photo
+    │
+    ▼
+Create Multipart Form Data
+    │
+    ▼
+Upload Image
+    │
+    ▼
+Backend Processing
+```
+
+The current implementation sends captured images to the project's backend upload endpoint using a `POST` request.
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+* [Node.js](https://nodejs.org/)
+* npm
+* Expo-compatible development environment
+* Android Studio for Android development, if required
+* Xcode for iOS development, if required
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/PepeJEe/macro-calculator.git
+cd macro-calculator
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+### Start the development server
+
+```bash
+npx expo start
+```
+
+Expo will provide options for running the application on an Android emulator, iOS simulator, Expo Go, or the web.
+
+### Run on Android
+
+```bash
+npm run android
+```
+
+### Run on iOS
+
+```bash
+npm run ios
+```
+
+### Run on Web
+
+```bash
+npm run web
+```
+
+### Lint
+
+```bash
+npm run lint
+```
+
+## 🧩 Project Architecture
+
+The application uses **Expo Router's file-based routing**, allowing screens to be represented directly by files within `src/app`.
+
+The root layout defines the application's navigation stack and provides a persistent header with access to the user profile.
+
+This keeps navigation and individual screens relatively separated:
+
+```text
+Navigation
+    │
+    ├── Profile
+    │     └── User information
+    │
+    ├── Camera
+    │     └── Food image capture
+    │
+    └── Calorie Chart
+          └── Intake visualization
+```
+
+## 🔮 Future Improvements
+
+The project provides the foundation for a more complete nutrition-tracking application. Potential improvements include:
+
+* [ ] Calculate and display protein, carbohydrate, and fat targets
+* [ ] Persist user profiles locally
+* [ ] Add meal and food logging
+* [ ] Connect food photos to nutritional analysis
+* [ ] Display daily and weekly calorie history
+* [ ] Add macronutrient charts
+* [ ] Improve input validation and error handling
+* [ ] Add authentication and cloud synchronization
+* [ ] Replace hard-coded calorie chart data with stored user data
+* [ ] Add automated tests for nutritional calculations
+* [ ] Add production builds for Android and iOS
+
+## 📁 Development
+
+The project uses TypeScript throughout the application and keeps the main calculation logic separated from the UI.
+
+For example, the nutrition calculation is exposed as a reusable function:
+
+```typescript
+calculateBMR(profile)
+```
+
+This separation makes the calculation logic easier to test and extend independently from the React Native components.
+
+## ⚠️ Disclaimer
+
+This application is intended for **educational and informational purposes**.
+
+Calorie and macro calculations are estimates and should not be treated as medical advice or as an exact representation of an individual's nutritional requirements.
+
+## 📄 License
+
+This project is licensed under the **MIT License**.
+
+See the [LICENSE](LICENSE) file for details.
+
+## 👤 Author
+
+**Perttu Vierimaa**
+
+GitHub: [@PepeJEe](https://github.com/PepeJEe)
+
+---
+
+Built with **React Native + Expo + TypeScript**.
